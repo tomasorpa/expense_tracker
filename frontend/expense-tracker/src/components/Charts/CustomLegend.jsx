@@ -1,0 +1,19 @@
+import React from "react";
+
+export const CustomLegend = ({ payload }) => {
+  return (
+    <div className="flex flex-wrap justify-center gap2 mt4 space-x-6">
+      {payload.map((entry, index) => (
+        <div key={`legend-${index}`} className="flex items-center space-x-2">
+          <div
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: entry.color }}
+          ></div>
+          <span className="text-gray-700 text-sm font-medium">
+            {entry.value}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
