@@ -74,7 +74,7 @@ export const Login = () => {
           {error && <p className="text-red-600 text-xs pb-2">{error}</p>}
           <button className="btn-primary">Login</button>
           <p className="text-[13px] text-slate-800 mt-3 text-center">
-            Dont have an account?
+            Don't have an account?
             <Link
               className="font-semibold text-primary underline cursor-pointer pl-1"
               to="/signup"
