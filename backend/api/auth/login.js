@@ -1,6 +1,6 @@
-import dbConnect from "@/lib/dbConnect";
-import User from "@/models/User";
 import jwt from "jsonwebtoken";
+import dbConnect from "../../utils/dbConnect";
+import User from "../../models/User";
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1h" });

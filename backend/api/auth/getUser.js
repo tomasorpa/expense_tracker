@@ -1,6 +1,6 @@
-import { connectToDatabase } from "../../../utils/db";
-import User from "../../../models/User";
-import { getUserFromToken } from "../../../utils/auth"; 
+import User from "../../models/User";
+import { getUserFromRequest } from "../../utils/auth";
+import dbConnect from "../../utils/dbConnect";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
@@ -8,10 +8,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    await connectToDatabase();
+    await dbConnect();
 
-    // Obtener el usuario desde el token
-    const userData = getUserFromToken(req); // tú defines esta función
+    const userData =await getUserFromRequest(req);
     if (!userData || !userData.id) {
       return res.status(401).json({ message: "Unauthorized" });
     }

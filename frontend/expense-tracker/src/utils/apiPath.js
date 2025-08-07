@@ -1,26 +1,26 @@
-export const BASE_URL = "http://localhost:8000";
+export const BASE_URL = "http://localhost:3000";
 export const API_PATHS = {
   AUTH: {
-    LOGIN: "/api/v1/auth/login",
-    REGISTER: "/api/v1/auth/register",
-    GET_USER_INFO: "/api/v1/auth/getUser",
+    LOGIN: "/api/auth/login",
+    REGISTER: "/api/auth/register",
+    GET_USER_INFO: "/api/auth/getUser",
   },
   DASHBOARD: {
-    GET_DATA: "/api/v1/dashboard/get",
+    GET_DATA: "/api/dashboard/getDashboardInfo",
   },
   INCOME: {
-    ADD_INCOME: "/api/v1/income/add",
-    GET_ALL_INCOME: "/api/v1/income/get",
-    DELETE_INCOME: (incomeId) => `/api/v1/income/${incomeId}`,
-    DOWNLOAD_INCOME: "/api/v1/income/downloadexcel",
+    ADD_INCOME: "/api/income/add",
+    GET_ALL_INCOME: "/api/income/get",
+    DELETE_INCOME: (incomeId) => `/api/income/delete?id=${incomeId}`,
+    DOWNLOAD_INCOME: "/api/income/download",
   },
   EXPENSE: {
-    ADD_EXPENSE: "/api/v1/expense/add",
-    GET_ALL_EXPENSE: "/api/v1/expense/get",
-    DELETE_EXPENSE: (expenseId) => `/api/v1/expense/${expenseId}`,
-    DOWNLOAD_EXPENSE: "/api/v1/expense/downloadexcel",
+    ADD_EXPENSE: "/api/expense/add",
+    GET_ALL_EXPENSE: "/api/expense/get",
+    DELETE_EXPENSE: (expenseId) => `/api/expense/delete?id=${expenseId}`,
+    DOWNLOAD_EXPENSE: "/api/expense/download",
   },
   IMAGE: {
-    UPLOAD_IMAGE: "/api/v1/auth/upload-image",
+    GET_SIGNATURE: "/api/upload",
   },
 };

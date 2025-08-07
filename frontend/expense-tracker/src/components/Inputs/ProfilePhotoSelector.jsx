@@ -1,30 +1,64 @@
 import React, { useRef, useState } from "react";
+import axios from "axios";
 import { LuUpload, LuUser, LuTrash } from "react-icons/lu";
-export const ProfilePhotoSelector = ({ image, setImage }) => {
+import { API_PATHS } from "../../utils";
+import axiosInstance from "../../utils/axiosInstance";
+
+export const ProfilePhotoSelector = ({ imageUrl, setImageUrl }) => {
   const inputRef = useRef(null);
   const [previewImage, setPreviewImage] = useState(null);
+  const [uploading, setUploading] = useState(false);
 
-  const handleSelectImage = ({ target }) => {
-    ({ target });
+  const uploadImageToCloudinary = async (file) => {
+    try {
+      const { data } = await axiosInstance.get(API_PATHS.IMAGE.GET_SIGNATURE);
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("api_key", "218884482867276");
+      formData.append("timestamp", data.timestamp);
+      formData.append("signature", data.signature);
+      const uploadRes = await axios.post(
+        "https://api.cloudinary.com/v1_1/de6w3xtrg/image/upload",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        }
+      );
+
+      return uploadRes.data.secure_url;
+    } catch (error) {
+      console.error("Upload failed", error);
+      throw error;
+    }
+  };
+
+  const handleSelectImage = async ({ target }) => {
     const file = target.files[0];
     if (file) {
-      setImage(file);
-      const preview = URL.createObjectURL(file);
-      setPreviewImage(preview);
+      setPreviewImage(URL.createObjectURL(file));
+      setUploading(true);
+      try {
+        const url = await uploadImageToCloudinary(file);
+        setImageUrl(url);
+      } catch (err) {
+        alert("Error uploading image");
+      }
+      setUploading(false);
     }
-    file;
   };
 
   const handleRemoveImage = () => {
-    setImage(null);
+    setImageUrl(null);
     setPreviewImage(null);
   };
+
   const onChooseFile = () => {
     inputRef.current.click();
   };
 
   return (
-    <div className="flex justify-center ">
+    <div className="flex justify-center">
       <input
         type="file"
         accept="image/*"
@@ -32,10 +66,9 @@ export const ProfilePhotoSelector = ({ image, setImage }) => {
         ref={inputRef}
         className="hidden"
       />
-      {!image ? (
+      {!imageUrl ? (
         <div className="w-20 h-20 bg-blue-100 rounded-full flex justify-center relative items-center">
           <LuUser className="text-primary absolute text-4xl" />
-
           <button
             type="button"
             className="absolute flex items-center justify-center bg-primary text-white w-8 h-8 rounded-full -bottom-1 -right-1 cursor-pointer"
@@ -47,7 +80,7 @@ export const ProfilePhotoSelector = ({ image, setImage }) => {
       ) : (
         <div className="relative">
           <img
-            src={previewImage}
+            src={imageUrl}
             alt="User image"
             className="w-20 h-20 object-cover rounded-full"
           />
@@ -60,6 +93,7 @@ export const ProfilePhotoSelector = ({ image, setImage }) => {
           </button>
         </div>
       )}
+      {uploading && <p>Uploading...</p>}
     </div>
   );
 };
